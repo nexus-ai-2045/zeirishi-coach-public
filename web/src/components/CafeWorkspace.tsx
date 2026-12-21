@@ -22,6 +22,7 @@ import { SubjectHomeSummary, SubjectTreeView } from './SubjectTreeView';
 import { LearningAtlas } from './LearningAtlas';
 import { BookkeepingIntro } from './BookkeepingIntro';
 import { ConceptPosition } from './ConceptPosition';
+import { StudyTimePanel, useStudyTimer } from './StudyTimePanel';
 
 type Profile = { revision: number; reports: ConfidenceReport[]; examSubjects: SubjectId[] | null };
 type MaterialChoice = ConceptRef & { materialId: string; caseVersion: string; label: string };
@@ -406,6 +407,7 @@ export function CafeWorkspace({ mode = 'local', expectedLearnerId }: { mode?: 'l
   /** The diagram already lists the points, so the bullet list is shown only when the diagram is not. */
   const showReasonDiagram = !!session && session.prompt.caseId !== 'cafe-prepaid' && feedbackPoints.length >= 2;
   const subjectLabel = catalog?.subjects.find(item => item.id === catalog.subjectId)?.label ?? '';
+  const studyLog = useStudyTimer(catalog?.subjectId ?? null);
   if (deleted) return <main className={styles.main}><h1>学習データを削除しました</h1><p>アカウントとバックアップは削除していません。削除済みデータへの再保存は停止しています。</p><a href="/login">ログイン状態を確認する</a></main>;
   return <div className={styles.app}>
     <LearningCelebration moment={moment} reduced={reducedEffects} />
@@ -530,6 +532,7 @@ export function CafeWorkspace({ mode = 'local', expectedLearnerId }: { mode?: 'l
           </>}
           {view === 'map' && treeMode && <p className={styles.disclosure}>{catalog.materialNotice} {caseCountNotice(subjectLabel, startableCaseCount(catalog.subjectMap, catalog.materialChoices, catalog.subjectId))}</p>}
           {view === 'records' && <>
+          <StudyTimePanel log={studyLog} subjectId={catalog.subjectId} subjectLabel={subjectLabel} />
           <DiagnosticPanel key={`diagnostic:${expectedLearnerId ?? 'local'}:${catalog.subjectId}`} subjectId={catalog.subjectId} concepts={catalog.concepts} expectedLearnerId={online ? expectedLearnerId : undefined} disabled={busy || dirty} onBusyChange={setBusy} />
           <LearningEvidencePanel key={`${expectedLearnerId ?? 'local'}:${catalog.subjectId}`} subjectId={catalog.subjectId} concepts={catalog.concepts} expectedLearnerId={online ? expectedLearnerId : undefined} disabled={busy || dirty}
             canStartConcept={canStartConcept}

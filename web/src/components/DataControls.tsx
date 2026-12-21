@@ -1,6 +1,7 @@
 'use client';
 
 import { useRef, useState } from 'react';
+import { STUDY_TIME_STORAGE_KEY } from '../domain/study-time';
 import styles from './DataControls.module.css';
 
 export function DataControls({ disabled, onBusyChange, mode = 'local', onDeleted, expectedLearnerId }: { disabled: boolean; onBusyChange: (busy: boolean) => void; mode?: 'local' | 'online'; onDeleted?: () => void; expectedLearnerId?: string }) {
@@ -37,7 +38,7 @@ export function DataControls({ disabled, onBusyChange, mode = 'local', onDeleted
           return;
         }
         // Only remove the resume pointer after the server confirms deletion.
-        try { localStorage.removeItem('zc-cafe-case-v2'); } catch { /* Reload still clears in-memory learner data. */ }
+        try { localStorage.removeItem('zc-cafe-case-v2'); localStorage.removeItem(STUDY_TIME_STORAGE_KEY); } catch { /* Reload still clears in-memory learner data. */ }
         window.location.reload();
         return;
       }
