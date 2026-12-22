@@ -118,3 +118,13 @@ jobs:
         env:
           CI_NEEDS_JSON: ${{ toJSON(needs) }}
         run: python3 scripts/ci_result.py
+
+  # main の必須チェック名。このワークフローのジョブが全部成功した時だけ成功にする。
+  all-green:
+    if: always()
+    needs: [cli, web, verification]
+    runs-on: ubuntu-latest
+    steps:
+      - run: test "${{ needs.cli.result }}" = success
+      - run: test "${{ needs.web.result }}" = success
+      - run: test "${{ needs.verification.result }}" = success
