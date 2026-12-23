@@ -1,0 +1,9 @@
+.panel{border-top:1px solid #dce5e8;margin-top:26px;padding-top:20px}
+.panel p{font-size:13px;line-height:1.8;color:#5c7480}
+.total{font-size:15px!important;color:#24343b!important}
+.total strong{font-size:22px}
+.bar{position:relative;height:12px;border-radius:6px;background:#e4ebee;margin:12px 0;overflow:visible}
+.fill{position:absolute;left:0;top:0;bottom:0;border-radius:6px;background:#087e74}
+.line{position:absolute;top:-4px;bottom:-4px;width:2px;background:#bd8941}
+.note{font-size:12px!important}
+.note a{margin-left:6px}
